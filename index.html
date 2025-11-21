@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Matrimony Website – Full Version</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<!-- Swiper CSS -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+
+<!-- Icons -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+ 
+
+ <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+<style>
+  
+
+  
+/* RESET */
+*{margin:0;padding:0;box-sizing:border-box;font-family:"Roboto",sans-serif}
+body{background:#fff;overflow-x:hidden}
+
+/* NAVBAR */
+nav{
+    width:100%;height:80px;background:white;display:flex;align-items:center;
+    justify-content:space-between;padding:0 60px;border-bottom:1px solid #eee;
+    position:fixed;top:0;left:0;z-index:999;
+}
+nav .logo img{height:38px}
+nav ul{display:flex;gap:30px;}
+nav ul li{list-style:none;}
+nav ul li a{
+    text-decoration:none;color:#222;font-size:17px;font-weight:500;
+}
+nav button{
+    padding:10px 22px;border:none;border-radius:6px;font-size:16px;
+    cursor:pointer;font-weight:500;
+}
+.signup-btn{background:#ff0084;color:white;margin-right:10px;}
+.login-btn{background:#ff0084;color:white;}
+
+/* HERO SLIDER */
+.hero-swiper {
+    width: 100%;
+    height: 80vh;
+    margin-top: 80px; /* space for navbar */
+}
+.hero-swiper .swiper-slide img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;   
+}
+
+/* ARROWS */
+.swiper-button-next,
+.swiper-button-prev {
+    color: white;
+    font-size: 40px;
+    font-weight: bold;
+    text-shadow: 0 3px 8px rgba(0,0,0,0.7);
+}
+
+/* For mobile */
+@media(max-width:768px){
+    .hero-swiper { height: 60vh; }
+}
+
+
+
+/* SEARCH BOX */
+.search-box{
+    width:85%;background:linear-gradient(90deg,#b5179e,#ff6a00);
+    padding:30px;border-radius:20px;margin:-60px auto 40px;
+    display:flex;gap:20px;align-items:center;
+    box-shadow:0 10px 30px rgba(0,0,0,0.15);
+    margin-top: 70px;
+}
+.search-box label{color:white;font-size:15px;margin-bottom:5px;display:block}
+.search-box select{
+    width:180px;padding:12px;border-radius:8px;border:none;font-size:16px;
+}
+.begin-btn{
+    padding:12px 25px;border-radius:8px;border:none;font-size:18px;cursor:pointer;
+}
+
+/* ABOUT SECTION */
+.about{
+    width:90%;margin:auto;display:flex;gap:50px;align-items:center;padding:50px 0;
+}
+.about img{
+    width:450px;border-radius:50px 10px 50px 10px;
+}
+.about h1{
+    font-size:45px;color:#d10069;
+}
+.about p{font-size:17px;margin-top:10px;margin-bottom:15px;}
+
+/* FEATURES SECTION */
+.features{
+    width:90%;margin:auto;margin-top:30px;display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(405px,1fr));gap:25px;
+}
+.feature-box{
+    background:white;padding:25px;border-radius:15px;
+    box-shadow:0 4px 12px rgba(0,0,0,0.1);display:flex;gap:20px;
+}
+.feature-box-icon{
+    width:80px;height:80px;background:#7b2cbf;border-radius:15px;
+    display:flex;justify-content:center;align-items:center;color:white;
+    font-size:30px;
+}
+.feature-box h2{font-size:22px;margin-bottom:8px;}
+.feature-box p{color:#555;font-size:15px;}
+
+/* HAPPY STORY */
+.story{
+    width:90%;margin:auto;text-align:center;margin-top:50px;
+}
+.story h1{font-size:40px;color:#222;margin-bottom:20px;}
+.story-grid{
+    display:grid;grid-template-columns:repeat(auto-fit,minmax(350px,1fr));gap:25px;
+}
+.story-card{
+    background:white;border-radius:15px;box-shadow:0 4px 12px rgba(0,0,0,0.1);
+}
+.story-card img{
+    width:100%;height:500px;object-fit:cover;border-radius:15px 15px 0 0;
+}
+.story-card .content{padding:20px;text-align:left;}
+.story-card .content .date{color:#e00062;font-weight:600;margin-bottom:10px;}
+.story-card button{
+    margin-top:10px;padding:10px 20px;background:#0077c2;color:white;
+    border:none;border-radius:6px;cursor:pointer;
+}
+
+/* TESTIMONIALS */
+.testimonial-section{
+    width:90%;margin:auto;margin-top:60px;text-align:center;
+}
+.testimonial-section h1{font-size:38px;margin-bottom:20px;}
+.testimonial-slider{
+    margin-top:20px;
+}
+.testimonial-box{
+    background:white;padding:25px;border-radius:15px;
+    box-shadow:0 4px 12px rgba(0,0,0,0.15);width:500px;margin:auto;
+}
+.testimonial-box p{color:#444;margin:10px 0;}
+.testimonial-box .name{font-weight:bold;margin-top:10px;}
+.testimonial-box .date{color:#555;font-size:14px;}
+
+/* FOOTER */
+footer{
+    margin-top:50px;background:#2d0036;color:white;padding:40px 0;text-align:center;
+}
+footer .logo img{height:70px;margin-bottom:10px;}
+footer ul{display:flex;gap:20px;justify-content:center;margin:20px 0;}
+footer ul li{list-style:none;}
+footer ul li a{text-decoration:none;color:white;font-size:18px;}
+footer .social i{
+    font-size:30px;margin:0 10px;background:#6a00f4;padding:12px;border-radius:50%;
+}
+
+/* RESPONSIVE */
+@media(max-width:900px){
+    .search-box{flex-direction:column;align-items:flex-start;}
+    .search-box select{width:100%}
+    .begin-btn{width:100%}
+    nav{padding:0 20px;}
+}
+</style>
+
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav>
+    <div class="logo"><img src="logo.png"></div>
+    <ul>
+        <li><a href="#">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="membership.html">Membership</a></li>
+         <li><a href="search.html">Search</a></li> 
+        <li><a href="contact.html">Contact</a></li>
+        <!-- <li><a href="#"><i class="fa-brands fa-android"></i></a></li>
+        <li><a href="#"><i class="fa fa-search"></i></a></li> -->
+    </ul>
+    <div>
+        <a href="signup.html"><button class="signup-btn">Signup</button></a>
+        <a href="login.html"><button class="login-btn">Login</button></a>
+    </div>
+
+</nav>
+
+
+
+<!-- CAROUSEL SECTION -->
+<div class="swiper hero-swiper">
+    <div class="swiper-wrapper">
+
+        <!-- 1 -->
+        <div class="swiper-slide">
+            <img src="hero1.jpg" alt="">
+        </div>
+
+        <!-- 2 -->
+        <div class="swiper-slide">
+            <img src="hero2.jpg" alt="">
+        </div>
+
+        <!-- 3 -->
+        <div class="swiper-slide">
+            <img src="hero3.jpg" alt="">
+        </div>
+
+    </div>
+
+    <!-- ARROWS -->
+    <!-- <div class="swiper-button-next"></div>
+    <div class="swiper-button-prev"></div> -->
+
+</div>
+
+
+
+<!-- SEARCH BOX -->
+<div class="search-box">
+    <div>
+        <label>I'm looking for a</label>
+        <select><option>Bride</option><option>Groom</option></select>
+    </div>
+    <div>
+        <label>From Age</label>
+        <select>
+            <option>Select</option>
+            <option>18</option>
+            <option>20</option>
+            <option>22</option>
+        </select>
+    </div>
+    <div>
+        <label>To Age</label>
+        <select>
+            <option>Select</option>
+            <option>30</option>
+            <option>32</option>
+            <option>35</option>
+        </select>
+    </div>
+    <div>
+        <label>Religion</label>
+        <select>
+            <option>Any</option>
+            <option>Hindu</option>
+            <option>Muslim</option>
+            <option>Christian</option>
+        </select>
+    </div>
+    <button class="begin-btn">Let's Begin</button>
+</div>
+
+<!-- ABOUT -->
+<section class="about">
+    <img src="aboutus.jpg">
+    <div>
+        <h1>WELCOME TO THE MATRIMONY SOFTWARE</h1>
+        <p>Ready Matrimonial is a professional matrimonial development company...</p>
+        <p>✔ Fully updated profiles</p>
+        <p>✔ Easy contact options</p>
+        <p>✔ Automatic match system</p>
+        <p>✔ Simple navigation</p>
+    </div>
+</section>
+
+<!-- FEATURES -->
+<section class="features">
+    <div class="feature-box">
+        <div class="feature-box-icon"><i class="fa-solid fa-comments"></i></div>
+        <div>
+            <h2>Free SMS & Chat</h2>
+            <p>Users can chat easily...</p>
+        </div>
+    </div>
+
+    <div class="feature-box">
+        <div class="feature-box-icon" style="background:#f72585"><i class="fa-solid fa-magnifying-glass"></i></div>
+        <div>
+            <h2>Auto Match Maker</h2>
+            <p>Daily updated profiles...</p>
+        </div>
+    </div>
+
+    <div class="feature-box">
+        <div class="feature-box-icon" style="background:#4895ef"><i class="fa-solid fa-gem"></i></div>
+        <div>
+            <h2>Recommend Profile</h2>
+            <p>Follow people & get updates...</p>
+        </div>
+    </div>
+
+    <div class="feature-box">
+        <div class="feature-box-icon"><i class="fa-solid fa-bell"></i></div>
+        <div>
+            <h2>Notification Alerts</h2>
+            <p>Birthday, profile updates...</p>
+        </div>
+    </div>
+</section>
+
+<!-- HAPPY STORY -->
+<section class="story">
+    <h1>Our Happy Story</h1>
+    <div class="story-grid">
+        <div class="story-card">
+            <img src="story1.jpg">
+            <div class="content">
+                <p class="date">17-Feb-2025</p>
+                <h3>Latika & Aahan</h3>
+                <button>View More</button>
+            </div>
+        </div>
+        <div class="story-card">
+            <img src="story2.jpg">
+            <div class="content">
+                <p class="date">10-Feb-2025</p>
+                <h3>Yogita & Kunal</h3>
+                <button>View More</button>
+            </div>
+        </div>
+        <div class="story-card">
+            <img src="story3.jpg">
+            <div class="content">
+                <p class="date">06-Feb-2025</p>
+                <h3>Kaur & Baljot</h3>
+                <button>View More</button>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonial-section">
+    <h1>Happy Clients & Feedback</h1>
+
+    <div class="swiper testimonialSlider">
+        <div class="swiper-wrapper">
+            <div class="swiper-slide">
+                <div class="testimonial-box">
+                    <p>"Lorem ipsum dummy text..."</p>
+                    <p class="name">Omkar Patil</p>
+                    <p class="date">01-11-2024</p>
+                </div>
+            </div>
+
+            <div class="swiper-slide">
+                <div class="testimonial-box">
+                    <p>"Lorem ipsum dummy text..."</p>
+                    <p class="name">Pooja Patil</p>
+                    <p class="date">01-12-2024</p>
+                </div>
+            </div>
+
+            <div class="swiper-slide">
+                <div class="testimonial-box">
+                    <p>"Lorem ipsum dummy text..."</p>
+                    <p class="name">Developer</p>
+                    <p class="date">09-12-2024</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+    <div class="logo"><img src="logo.png"></div>
+    <ul>
+        <li><a href="#">Home</a></li>
+        <li><a href="#">Signup</a></li>
+        <li><a href="#">Happy Story</a></li>
+        <li><a href="#">Wedding Services</a></li>
+        <li><a href="#">Contact Us</a></li>
+    </ul>
+    <div class="social">
+        <i class="fab fa-facebook"></i>
+        <i class="fab fa-twitter"></i>
+        <i class="fab fa-youtube"></i>
+        <i class="fab fa-instagram"></i>
+    </div>
+    <p style="margin-top:20px;font-size:14px;">© 2025 Matrimony. All Rights Reserved.</p>
+</footer>
+
+<!-- Swiper JS -->
+<script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+
+<script>
+// Hero Slider
+var swiper = new Swiper(".mySwiper", {
+    loop: true,
+    navigation: {
+        nextEl: ".swiper-button-next",
+        prevEl: ".swiper-button-prev",
+    },
+});
+
+// Testimonial Slider
+var swiper2 = new Swiper(".testimonialSlider", {
+    loop: true,
+    autoplay: { delay: 2500 },
+});
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+
+<script>
+var swiper = new Swiper(".hero-swiper", {
+    loop: true,
+    autoplay: {
+        delay: 3000,
+        disableOnInteraction: false,
+    },
+    navigation: {
+        nextEl: ".swiper-button-next",
+        prevEl: ".swiper-button-prev",
+    },
+});
+</script>
+
+</body>
+</html>
